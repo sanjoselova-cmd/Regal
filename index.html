@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona especial</title>
+    <style>
+        /* Estilos base */
+        :root { --rosa-fuerte: #ff69b4; --amarillo-flor: #ffd700; --verde-tallo: #2e7d32; }
+        
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Botón de inicio con animación de pulso */
+        #boton-inicio {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: var(--rosa-fuerte);
+            border: 2px solid var(--rosa-fuerte);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+        #boton-inicio:hover { transform: scale(1.1); background: var(--rosa-fuerte); color: white; }
+
+        /* Contenedor del jardín */
+        #jardin { display: none; flex-direction: row; gap: 60px; height: 350px; align-items: flex-end; }
+
+        .flor { display: flex; flex-direction: column; align-items: center; animation: entrada 2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .tallo { width: 8px; height: 180px; background: linear-gradient(to top, #1b5e20, #4caf50); border-radius: 4px; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        .cabeza { 
+            width: 80px; height: 80px; background: var(--amarillo-flor); border-radius: 50%; 
+            box-shadow: 0 0 50px var(--amarillo-flor); position: relative;
+            animation: balanceo 3s infinite ease-in-out; transform-origin: bottom center;
+        }
+
+        /* Animaciones complejas */
+        @keyframes balanceo { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+        @keyframes entrada { from { opacity: 0; transform: translateY(200px); } to { opacity: 1; transform: translateY(0); } }
+
+        #mensaje-final {
+            margin-top: 50px;
+            color: white;
+            font-size: 2.2rem;
+            text-shadow: 0 0 20px var(--rosa-fuerte);
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="boton-inicio" onclick="activarRegalo()">Presiona para abrir</button>
+
+    <div id="jardin">
+        <div class="flor"><div class="tallo"></div><div class="cabeza"></div></div>
+        <div class="flor" style="margin-bottom: 40px;"><div class="tallo"></div><div class="cabeza"></div></div>
+        <div class="flor"><div class="tallo"></div><div class="cabeza"></div></div>
+    </div>
+
+    <div id="mensaje-final">Eres lo más especial en mi vida</div>
+
+    <script>
+        function activarRegalo() {
+            // Ocultar botón
+            document.getElementById('boton-inicio').style.display = 'none';
+            // Mostrar jardín
+            document.getElementById('jardin').style.display = 'flex';
+            // Aparecer mensaje con delay para dar efecto
+            setTimeout(() => {
+                document.getElementById('mensaje-final').style.opacity = '1';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
